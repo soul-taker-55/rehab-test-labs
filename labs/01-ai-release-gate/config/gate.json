@@ -1,0 +1,29 @@
+{
+  "_comment": "Release gate for the pose model. Agreed with the AI team; change only in a reviewed commit, never in CI. Positive class for precision/recall/F1 is 'incorrect' form.",
+  "dataset": "data/v1",
+  "baseline": "v1",
+  "candidate": "v2",
+
+  "overall_min_improvement": {
+    "_comment": "Candidate minus baseline on the whole test set. For rep_mae lower is better, so improvement = baseline - candidate.",
+    "mean_iou": 0.02,
+    "f1": 0.00,
+    "rep_mae": 0.00
+  },
+
+  "slice_max_regression": {
+    "_comment": "How much worse than the baseline the candidate may be on ANY single slice.",
+    "mean_iou": 0.05,
+    "f1": 0.05,
+    "rep_mae": 0.25
+  },
+
+  "slice_min_absolute": {
+    "_comment": "Hard floors on every slice. Missing an exercise done wrong is the clinical risk, hence recall.",
+    "recall": 0.90
+  },
+
+  "slice_max_absolute": {
+    "rep_mae": 1.00
+  }
+}

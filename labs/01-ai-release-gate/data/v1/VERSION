@@ -1,0 +1,10 @@
+version=v1
+created=2026-12-12
+samples=40
+lighting=normal:24,low_light:16
+angle=front:20,side:20
+exercise=squat:20,arm_raise:20
+form_verdict=correct:20,incorrect:20
+source=synthetic keypoint clips, seed 20261212
+sha256=8fc842f02ae9f147e4e54ae93df67b52ebc66383bc83c5c08b8095696cc87ae9
+changelog=v1: initial frozen test set, 40 clips

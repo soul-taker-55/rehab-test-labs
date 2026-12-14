@@ -2,7 +2,7 @@
 
 Hands-on QA and test automation labs built around one realistic product: an **AI-powered physiotherapy platform** that analyses patient movement from a camera, prescribes exercise programmes, and lets therapists follow patient progress.
 
-Each lab covers one testing discipline, from API testing to E2E, performance and security, and they all answer the same question:
+Each lab covers one testing discipline, from AI model evaluation to API, security, E2E and performance testing, and they all answer the same question:
 
 > **Is the new release safe, and better than what is running today?**
 
@@ -12,13 +12,13 @@ Each lab covers one testing discipline, from API testing to E2E, performance and
 
 | # | Lab | What it shows | Tools | Status |
 |---|-----|---------------|-------|--------|
-| 01 | [AI Release Gate](labs/01-ai-release-gate/) | Compare a candidate pose model (v2) against production (v1) on a versioned test set, slice results by condition, and block the release if any slice regresses | Python, FastAPI | 🚧 In progress |
-| 02 | [API Testing](labs/02-api-testing/) | Unit, integration and API tests with fixtures, parametrization, mocking, and bug reports turned into regression tests | pytest, httpx | ⏳ Planned |
-| 03 | [Security Testing](labs/03-security-testing/) | Authorization (IDOR), oversized and malicious payloads, missing tokens, and patient-data exposure | pytest | ⏳ Planned |
-| 04 | [E2E with Playwright](labs/04-e2e-playwright/) | A therapist's flow tested end to end in the browser | Playwright | ⏳ Planned |
-| 05 | [Performance](labs/05-performance/) | Latency under load, p95 targets and capacity limits | pytest, httpx | ⏳ Planned |
+| 01 | [AI Release Gate](labs/01-ai-release-gate/) | Compare a candidate pose model (v2) against production (v1) on a frozen, versioned test set, slice results by lighting, angle and exercise, and block the release if any slice regresses | Python, FastAPI | ✅ Done |
+| 02 | API Testing | Unit, integration and API tests with fixtures, parametrization, mocking, and bug reports turned into regression tests | pytest, httpx | ⏳ Planned |
+| 03 | Security Testing | Authorization (IDOR), oversized and malicious payloads, missing tokens, and patient-data exposure | pytest | ⏳ Planned |
+| 04 | E2E with Playwright | A therapist's flow tested end to end in the browser | Playwright | ⏳ Planned |
+| 05 | Performance | Latency under load, p95 targets and capacity limits | pytest, httpx | ⏳ Planned |
 
-The repo also includes a [live-testing plan](docs/TEST_PLAN.md) for camera, device and environment coverage.
+A live-testing plan for camera, device and environment coverage (`docs/TEST_PLAN.md`) is also planned.
 
 ---
 
@@ -33,11 +33,11 @@ The platform runs a **pose-analysis service**. It receives body keypoints (as a 
 The AI team ships a new model version. Before it reaches patients, the test pipeline must show that it is:
 
 1. **More accurate**, using IoU for the bounding box and Precision, Recall and F1 for the form verdict
-2. **Not worse in any condition**, such as low light, side angles, distance or exercise type
-3. **Not slower**, measured as p95 latency
-4. **Still secure**: every security test passes
+2. **Not worse in any condition**, such as low light, side angles or exercise type
+3. **Not slower**, measured as p95 latency (planned, Lab 05)
+4. **Still secure**: every security test passes (planned, Lab 03)
 
-If any check fails, the **release gate** blocks the release and reports why.
+If any check fails, the **release gate** blocks the release and reports why. Lab 01 implements the first two checks today.
 
 ---
 
@@ -74,23 +74,27 @@ If any check fails, the **release gate** blocks the release and reports why.
 
 ## Getting started
 
-**Requirements:** Python 3.11+, Git. Docker is optional.
+**Requirements:** Python 3.11+, Git.
 
 ```bash
 git clone https://github.com/soul-taker-55/rehab-test-labs.git
 cd rehab-test-labs
 
 python -m venv .venv
-# Windows
+# Windows (Git Bash)
+source .venv/Scripts/activate
+# Windows (PowerShell)
 .venv\Scripts\Activate.ps1
 # Linux / macOS
 source .venv/bin/activate
 
 pip install -r requirements.txt
-pytest
+
+# Lab 01: evaluate v1 vs v2 and run the release gate (exit code 1 = BLOCK)
+python labs/01-ai-release-gate/evaluate.py
 ```
 
-Each lab has its own README with run instructions.
+Each lab has its own README with run instructions. See [Lab 01](labs/01-ai-release-gate/) for the API service.
 
 ---
 
@@ -99,17 +103,13 @@ Each lab has its own README with run instructions.
 ```
 rehab-test-labs/
 ├── labs/
-│   ├── 01-ai-release-gate/
-│   ├── 02-api-testing/
-│   ├── 03-security-testing/
-│   ├── 04-e2e-playwright/
-│   └── 05-performance/
-├── docs/
-│   └── TEST_PLAN.md
-├── .github/workflows/ci.yml
+│   └── 01-ai-release-gate/     service, models v1/v2, data/v1, config, evaluate.py
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
+
+Labs 02–05, `docs/TEST_PLAN.md` and CI (`.github/workflows/ci.yml`) are planned.
 
 ---
 
